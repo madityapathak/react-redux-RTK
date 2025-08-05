@@ -1,0 +1,222 @@
+npx @react-native-community/cli init react_redux
+npx react-native run-ios
+npx react-native run-android
+npm install @reduxjs/toolkit
+always cd to project dir befor installing any package
+npm install react-redux
+npm install formik
+npm install yup
+npm install react-native-vector-icons
+in RTK we call reducers as Slice
+Formik (values.text) – If using Formik, you don’t need a separate useState for the input. You can directly use values.text passed to onSubmit.
+Plain controlled input (useState) – If you’re not using Formik, you keep the value in useState and use that for dispatch.
+
+
+
+
+
+
+
+
+
+
+Vite is a frontend build tool (like Webpack or Parcel) used to create and run modern web projects quickly.
+It provides:
+Super-fast dev server using native ES modules.
+Hot Module Replacement (HMR) — changes appear instantly without full page reload.
+Optimized build using Rollup for production.
+It supports Vue, React, Svelte, Preact, Vanilla JS, TypeScript, etc.
+
+
+
+
+
+
+
+Bun is a modern JavaScript runtime (like Node.js or Deno).
+Built with Zig (a low-level systems language) for speed.
+It includes:
+A JavaScript/TypeScript runtime (like Node).
+A built-in package manager (bun install instead of npm install).
+A bundler (like Vite/Webpack).
+A test runner.
+Goal: Replace Node + npm + Webpack + Jest with one fast tool.
+Why use it?
+Much faster than Node (startup & installs).
+Zero-config TypeScript & JSX support.
+All-in-one: You don’t need separate tools for package management, bundling, or testing.
+
+
+
+
+
+
+
+
+Can I use vite and bun for react-native
+Not directly. Here’s why:
+Vite is a web bundler/dev server designed for web apps (React, Vue, etc.). It builds HTML/CSS/JS for browsers.
+React Native uses a completely different system: Metro bundler (which builds JS for mobile, not the web).
+Bun can run JavaScript and speed up installs, but it doesn’t replace Metro or Xcode/Gradle builds.
+So can you mix them?
+You can use Bun as your package manager for a React Native project (bun install instead of npm install), which works fine and is faster.
+You cannot replace Metro with Vite for React Native out of the box. However, some experimental setups exist (using react-native-vite or custom bundlers), but they aren’t stable for production.
+In practice:
+For React web → use Vite + Bun (super fast dev).
+For React Native → stick with Metro, but you can use Bun for dependencies.
+
+
+
+
+
+
+
+
+Var, const, let keyword in js why are the used
+var (old way)
+Scope: Function-scoped (not block-scoped).
+Hoisted: Declared at the top of their scope (but initialized as undefined).
+Reassignable: Yes.
+Why used:
+It was the only way to declare variables in older JS (pre-ES6).
+Avoid in modern code (can cause bugs because of scope leaks).
+    var x = 10;
+    if (true) {
+    var x = 20;  // same variable (function-scoped)
+    }
+    console.log(x); // 20
+
+let (modern way)
+Scope: Block-scoped (limited to { ... }).
+Hoisted: Yes, but in a "temporal dead zone" (can’t use before declaring).
+Reassignable: Yes.
+Why used:
+For variables that change (like counters, updated values).
+Safer than var because of block scope.
+    let y = 10;
+    if (true) {
+    let y = 20;  // different variable (block-scoped)
+    console.log(y); // 20
+    }
+    console.log(y); // 10
+
+const (constant)
+Scope: Block-scoped.
+Reassignable: No (value cannot be reassigned).
+Why used:
+For values that should not change (config, constants, functions).
+Improves code safety and readability.
+    const z = 30;
+    z = 40; // ❌ Error: Cannot reassign
+(Note: const objects/arrays can still be mutated internally, just not reassigned.)
+When to use what:
+const → Default choice (safe & predictable).
+let → When the value needs to change.
+var → Avoid (only for legacy code).
+
+
+
+
+
+
+
+Can tailwind be used with react-native 
+Yes — but not directly.
+Tailwind CSS itself is made for web (HTML/CSS), but React Native doesn’t use CSS — it uses StyleSheet objects. So you can’t just drop in class="..." like on the web.
+How to use Tailwind-like styling in React Native
+There are libraries that bring Tailwind syntax to React Native by converting the classes into native styles:
+1)NativeWind (most popular)
+2)Tailwind RN   ->  Converts Tailwind classes to React Native StyleSheet objects.
+
+
+
+
+
+
+
+In JS, functions are first-class citizens (you can store them in variables, pass them around, return them). That’s why we have different declaration styles — each with different behavior for scope, hoisting, and this.
+1. Function Declaration
+    function greet() {
+    console.log("Hello");
+    }
+Hoisted → You can call it before it’s defined.
+Has its own this (depends on how it’s called).
+Good for: Defining named functions globally or in a block.
+
+2. Function Expression
+    const greet = function() {
+    console.log("Hello");
+    };
+Not hoisted → You can’t use it before the line it’s defined.
+Assigned to a variable → The function’s name is optional.
+Good for: Passing as arguments, callbacks, or when you want function scope limited.
+
+3. Arrow Function
+    const greet = () => {
+    console.log("Hello");
+    };
+No own this → Inherits this from surrounding scope (lexical this).
+No arguments object.
+Not hoisted.
+Good for: Callbacks, functional programming, React components, and places where you want to avoid rebinding this.
+
+4. Function as a Reference
+    function greet() { console.log("Hello"); }
+    const sayHello = greet;  // Reference to greet
+    sayHello(); // Calls greet
+You can store a function in a variable without calling it.
+Useful for passing functions around (callbacks, event handlers).
+
+Why so many?
+Function declaration → Simple, hoisted, great for reusable functions.
+Function expression → When you need a function inside a variable or limited scope.
+Arrow function → For concise syntax & when you want to preserve surrounding this.
+
+
+
+
+
+
+
+
+Why redux and redux tootkit are they different in not why different terms
+Redux   ->  A state management library for JavaScript apps (commonly used with React).
+Core idea: Global state in a single store → Components can read/write via actions & reducers.
+Pure Redux requires a lot of boilerplate    ->  Create actions, Write reducers, Manually configure the store, Write immutable update logic.
+
+Redux Toolkit (RTK) ->  The official, modern way to use Redux.
+It’s not a new library — it’s a set of helper functions that make Redux setup faster & simpler.
+Handles:
+Store setup (configureStore instead of manual createStore).
+Reducer creation (createSlice instead of writing switch-case).
+Immutable state updates (uses Immer under the hood).
+Async logic with createAsyncThunk.
+
+So why two terms?
+Redux = the core concept & library (state container).
+Redux Toolkit = recommended way to use Redux today (less boilerplate, safer defaults).
+Think of RTK as: "Redux, but simplified and modernized".
+
+
+
+
+
+
+
+Why js and jsx extention to save js files
+.js is for plain JavaScript.
+.jsx stands for JavaScript XML.
+It’s used when you write JS code mixed with JSX syntax (HTML-like syntax inside JS), e.g. in React.
+
+
+
+
+
+
+
+Why =, ==, and === in JS?
+= → Assignment  ->  Used to assign a value:
+== → Loose Equality ->  Compares values only.   5 == "5";  // true
+=== → Strict Equality   ->  Compares values and types.  5 === "5"; // false     5 === 5;   // true
+Best practice: Always use === (strict equality) to avoid weird bugs.
+
